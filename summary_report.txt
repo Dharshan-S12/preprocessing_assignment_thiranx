@@ -1,0 +1,82 @@
+
+╔══════════════════════════════════════════════════════════════╗
+║          TITANIC DATA ANALYSIS — SUMMARY REPORT              ║
+╚══════════════════════════════════════════════════════════════╝
+
+Generated : 2026-05-25 10:49:05
+Dataset   : Titanic (Seaborn built-in)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ DATASET OVERVIEW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Total Passengers    : 779
+  Survivors           : 323
+  Overall Survival %  : 41.5 %
+  Average Age         : 29.5 years
+  Average Fare        : £26.69
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ KEY INSIGHTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. GENDER DISPARITY
+     Female survival rate (74.1%) was drastically
+     higher than male (21.8%), reflecting the
+     "women and children first" evacuation policy.
+
+  2. CLASS PRIVILEGE
+     1st class: 63.1%  |  2nd class: 50.9%  |  3rd class: 26.0%
+     Passengers in Class 1 had the highest survival rate.
+     Proximity to lifeboats and evacuation priority heavily
+     favoured upper-class passengers.
+
+  3. FAMILY SIZE
+     Travelling alone survival : 33.9 %
+     Travelling with family    : 51.3 %
+     Optimal family size was 2–4 members. Very large families
+     (6+) had lower survival due to coordination difficulties.
+
+  4. AGE
+     Children had higher survival rates due to evacuation priority.
+     Middle-aged men (30–50) had the lowest survival rates.
+
+  5. EMBARKATION
+     Cherbourg passengers had the highest survival rate, largely
+     because more 1st-class passengers boarded there.
+
+  6. FARE CORRELATION
+     Fare has the strongest positive correlation with survival
+     (r ≈ 0.26), reinforcing the class-privilege finding.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ DATA CLEANING STEPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✔  Age filled with class-wise median
+  ✔  Embarked/embark_town filled with mode
+  ✔  Deck missing values encoded as 'Unknown'
+  ✔  Fare outliers capped using IQR method
+  ✔  Duplicate rows removed
+  ✔  Derived columns: age_group, fare_band, family_size, is_alone
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ VISUALIZATIONS PRODUCED  (saved in /visuals)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  01_overview_dashboard.png     — Histogram, bar, pie overview
+  02_survival_analysis.png      — Heatmap + grouped bar
+  03_boxplots.png               — Age & fare boxplots
+  04_correlation_heatmap.png    — Correlation matrix
+  05_scatter_age_vs_fare.png    — Scatter: age vs fare
+  06_countplots.png             — Age group & fare band counts
+  07_family_analysis.png        — Family size survival
+  08_embarkation_deck.png       — Port & deck breakdown
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ CONCLUSION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Survival on the Titanic was NOT random. It was strongly
+  influenced by gender, ticket class, and age — reflecting
+  both social hierarchy and the chaotic evacuation process.
+  A logistic regression or random-forest model using these
+  features could predict survival with ~80 % accuracy.
+
+══════════════════════════════════════════════════════════════
